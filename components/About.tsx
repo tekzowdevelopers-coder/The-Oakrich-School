@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { motion } from "framer-motion";
+import { Reveal, ImageReveal } from "./MotionPrimitives";
 import { school } from "@/data/school";
 
 export default function About() {
@@ -31,13 +31,7 @@ export default function About() {
         {/* Asymmetrical 5/7 Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Left Column: Image with Subtle Frame (5 cols) */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="lg:col-span-5 relative"
-          >
+          <ImageReveal className="lg:col-span-5 relative">
             <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-surface border border-border shadow-card group">
               <Image
                 src={about.image || "/images/oakrich-teachers-students.png"}
@@ -61,16 +55,10 @@ export default function About() {
               <span className="font-mono text-[10px] tracking-wider uppercase">Philosophy in Action</span>
               <span className="font-medium text-primary">Inquiry • Rigor • Empathy</span>
             </div>
-          </motion.div>
+          </ImageReveal>
 
           {/* Right Column: Narrative Story (7 cols) */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="lg:col-span-7 flex flex-col justify-center"
-          >
+          <Reveal delay={0.1} className="lg:col-span-7 flex flex-col justify-center">
             <h2 className="text-editorial-h2 font-light text-primary tracking-tight mb-6">
               {about.heading}
             </h2>
@@ -115,7 +103,7 @@ export default function About() {
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 text-oakrich-plum" />
               </a>
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -1,17 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, MessageSquare, Phone, Sparkles, ShieldCheck } from "lucide-react";
+import { ArrowRight, MessageSquare, Phone, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
+import { CountUp } from "./MotionPrimitives";
 import { school } from "@/data/school";
 
 export default function Hero() {
   return (
     <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 lg:pt-40 lg:pb-28 overflow-hidden bg-white border-b border-border">
-      {/* Subtle Logo-Color Ambient Glows (Very Soft & Clean) */}
-      <div className="absolute top-10 right-1/4 w-96 h-96 bg-oakrich-plum/5 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute top-40 left-10 w-72 h-72 bg-oakrich-yellow/5 rounded-full blur-3xl pointer-events-none -z-10" />
-
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         {/* Top Eyebrow Pill with Logo Dots */}
         <motion.div
@@ -20,10 +17,10 @@ export default function Hero() {
           transition={{ duration: 0.5 }}
           className="flex items-center justify-start mb-6"
         >
-          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-border text-xs shadow-sm">
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-border text-xs">
             {/* 4 dots reflecting the Oakrich logo tree */}
             <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-oakrich-plum animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-oakrich-plum" />
               <span className="w-2 h-2 rounded-full bg-oakrich-yellow" />
               <span className="w-2 h-2 rounded-full bg-oakrich-green" />
               <span className="w-2 h-2 rounded-full bg-oakrich-blue" />
@@ -219,14 +216,21 @@ export default function Hero() {
         {/* 4 Clean Minimal Trust Metrics Underneath */}
         <div className="mt-16 pt-8 border-t border-border grid grid-cols-2 md:grid-cols-4 gap-6">
           {school.stats.map((stat, idx) => (
-            <div key={stat.label} className="flex items-start gap-3">
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-start gap-3"
+            >
               <span
-                className="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0"
+                className="w-2 h-2 rounded-full mt-2 shrink-0"
                 style={{ backgroundColor: stat.dot || "#701A75" }}
               />
               <div>
                 <div className="text-2xl sm:text-3xl font-light text-primary tracking-tight font-sans">
-                  {stat.value}
+                  <CountUp value={stat.value} />
                 </div>
                 <div className="text-xs uppercase tracking-wider font-semibold text-primary mt-0.5">
                   {stat.label}
@@ -235,7 +239,7 @@ export default function Hero() {
                   {stat.detail}
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

@@ -302,6 +302,12 @@ export const school = {
         image: "/images/student-life/oratory.jpg",
       },
       {
+        title: "Robotics & STEM Club",
+        tags: ["Robotics Kits", "Mechanical Assembly", "Sensors & Logic", "Team Innovation"],
+        description: "Hands-on robotics workshops where students design, assemble, and program autonomous wheeled bots using modular engineering kits.",
+        image: "/images/student-life/robotics.jpg",
+      },
+      {
         title: "JCI India Leadership",
         tags: ["Youth Parliament", "Community Action", "Team Governance"],
         description: "Affiliated youth chapter empowering students with genuine leadership responsibilities and civic engagement projects.",
@@ -345,6 +351,16 @@ export const school = {
         "Keynote Speaker & Child Advocacy Contributor",
         "Lifetime Dedication to Value-Based Education",
       ],
+    } as LeadershipProfile,
+    chairman: {
+      name: "Chairman, The Oakrich International School",
+      role: "Chairman",
+      credentials: "Institutional Governance & Vision (Name & credentials to be confirmed)",
+      experience: "The Oakrich International School, Hosur",
+      image: "/images/leadership/chairman.jpg",
+      bio: "Guiding the long-term institutional vision, campus infrastructure, and community commitment of The Oakrich International School in Hosur — ensuring students learn in a safe, future-ready environment grounded in enduring values.",
+      quote: "Building an institution where strong infrastructure, dedicated educators, and ethical values come together for every child's future.",
+      recognitions: [],
     } as LeadershipProfile,
   },
   admissions: {

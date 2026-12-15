@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { MessageSquare, Phone, CalendarCheck, Clock, Check } from "lucide-react";
+import { Phone } from "lucide-react";
+import { Reveal } from "./MotionPrimitives";
 import EnquiryForm from "./EnquiryForm";
 import { school } from "@/data/school";
 
@@ -12,7 +12,7 @@ export default function Admissions() {
     <section id="admissions" className="py-20 md:py-28 lg:py-32 bg-surface border-b border-border">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
+        <Reveal className="max-w-3xl mb-16">
           <div className="flex items-center gap-4 mb-4">
             <span className="text-xs font-mono tracking-widest text-oakrich-plum font-semibold">
               {admissions.sectionNum}
@@ -34,12 +34,12 @@ export default function Admissions() {
           <p className="text-base sm:text-lg text-secondary font-light leading-relaxed">
             {admissions.description}
           </p>
-        </div>
+        </Reveal>
 
         {/* 2-Column Admissions Experience */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Process & Contact Reassurance (5 cols) */}
-          <div className="lg:col-span-5 space-y-8">
+          <Reveal delay={0.08} className="lg:col-span-5 space-y-8">
             {/* Admissions Steps */}
             <div className="bg-white border border-border p-6 sm:p-8 rounded-2xl shadow-subtle">
               <h3 className="text-sm font-semibold uppercase tracking-wider text-primary mb-6 pb-2 border-b border-border flex items-center justify-between">
@@ -98,12 +98,12 @@ export default function Admissions() {
                 ))}
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Interactive Form (7 cols) */}
-          <div className="lg:col-span-7">
+          <Reveal delay={0.16} className="lg:col-span-7">
             <EnquiryForm />
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

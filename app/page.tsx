@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import { ScrollProgress } from "@/components/MotionPrimitives";
 import Hero from "@/components/Hero";
 import StatsStrip from "@/components/StatsStrip";
 import About from "@/components/About";
@@ -14,6 +15,7 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-white">
+      <ScrollProgress />
       {/* Sticky & Responsive Header */}
       <Header />
 

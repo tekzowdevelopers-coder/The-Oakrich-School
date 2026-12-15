@@ -1,6 +1,7 @@
 "use client";
 
 import { MapPin, Phone, Mail, Clock, MessageSquare, ArrowUpRight } from "lucide-react";
+import { Reveal } from "./MotionPrimitives";
 import { school } from "@/data/school";
 
 export default function Contact() {
@@ -28,7 +29,7 @@ export default function Contact() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Heading & Contact Directory (6 cols) */}
-          <div className="lg:col-span-6 space-y-8">
+          <Reveal className="lg:col-span-6 space-y-8">
             <h2 className="text-editorial-h2 font-light text-primary tracking-tight">
               {contact.heading}
             </h2>
@@ -109,10 +110,10 @@ export default function Contact() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Academic & Administrative Timings (6 cols) */}
-          <div className="lg:col-span-6">
+          <Reveal delay={0.12} className="lg:col-span-6">
             <div className="bg-surface border border-border p-8 rounded-2xl shadow-card">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-oakrich-plum mb-4">
                 <Clock className="w-4 h-4 text-oakrich-plum" />
@@ -151,7 +152,7 @@ export default function Contact() {
                 </a>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
